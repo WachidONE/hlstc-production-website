@@ -1,445 +1,195 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Holistic Production | Konveksi Satu Atap, Yogyakarta</title>
-  <meta name="description" content="Holistic Production — konveksi satu atap di Yogyakarta. Spesialis wearpack, PDL/PDH, korsa, kaos, polo shirt, jaket, dan bordir komputer. Berpengalaman sejak 2009. Rating 4.8★ Google." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV. Holistic Production | Vendor Pakaian Bandung</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (Untuk styling cepat & responsif) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS CSS (Untuk Animasi Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+        
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1), 0 10px 10px -5px rgba(59, 130, 246, 0.04);
+        }
+
+        .btn-dynamic {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-dynamic:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.3);
+        }
+        
+        /* Animated Blob Background */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+    </style>
 </head>
-<body>
+<body class="text-slate-800 antialiased relative overflow-x-hidden">
 
-  <!-- ===== NAVBAR ===== -->
-  <header id="navbar" class="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="logo" id="logo-link">
-        <div class="logo-icon">HP</div>
-        <span class="logo-text">Holistic <strong>Production</strong></span>
-      </a>
-      <nav class="nav-links" id="nav-links">
-        <a href="#home"     class="nav-link">Beranda</a>
-        <a href="#about"    class="nav-link">Tentang Kami</a>
-        <a href="#layanan"  class="nav-link">Layanan</a>
-        <a href="#produk"   class="nav-link">Produk</a>
-        <a href="#galeri"   class="nav-link">Galeri</a>
-        <a href="#kontak"   class="nav-link">Kontak</a>
-      </nav>
-      <a href="#kontak" class="btn btn-primary nav-cta" id="nav-cta-btn">Pesan Sekarang</a>
-      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+    <!-- Background Blobs -->
+    <div class="blob bg-blue-200 w-96 h-96 rounded-full top-[-10%] left-[-10%]"></div>
+    <div class="blob bg-indigo-200 w-96 h-96 rounded-full top-[20%] right-[-10%]" style="animation-delay: 2s;"></div>
 
-  <!-- ===== HERO ===== -->
-  <section id="home" class="hero">
-    <div class="hero-bg-overlay"></div>
-    <img src="assets/hero.png" alt="Pabrik Konveksi Nusantara Jaya" class="hero-img" />
-    <div class="container hero-content">
-      <div class="hero-badge animate-fade-up" style="animation-delay:.1s">
-        <span class="badge-dot"></span> Konveksi Satu Atap sejak 2009
-      </div>
-      <h1 class="hero-title animate-fade-up" style="animation-delay:.25s">
-        Exclusive Clothing<br/><span class="gradient-text">Production</span>
-      </h1>
-      <p class="hero-subtitle animate-fade-up" style="animation-delay:.4s">
-        Holistic Production menghadirkan solusi konveksi satu atap — dari wearpack, PDL/PDH, korsa, kaos, polo shirt, hingga jaket dan bordir komputer — untuk komunitas, instansi, dan korporat di seluruh Indonesia.
-      </p>
-      <div class="hero-actions animate-fade-up" style="animation-delay:.55s">
-        <a href="#layanan" class="btn btn-primary btn-lg" id="hero-layanan-btn">Lihat Layanan</a>
-        <a href="#kontak"  class="btn btn-outline btn-lg" id="hero-kontak-btn">Hubungi Kami</a>
-      </div>
-      <div class="hero-stats animate-fade-up" style="animation-delay:.7s">
-        <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Rating Google</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num">4.783</span><span class="stat-label">Pengikut IG</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num">321</span><span class="stat-label">Total Kiriman</span></div>
-      </div>
-    </div>
-    <div class="hero-scroll-hint">
-      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-    </div>
-  </section>
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold text-blue-900 tracking-tight">Holistic<span class="text-blue-500">Prod.</span></a>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm">
+                <a href="#home" class="hover:text-blue-600 transition-colors">Beranda</a>
+                <a href="#about" class="hover:text-blue-600 transition-colors">Tentang Kami</a>
+                <a href="#services" class="hover:text-blue-600 transition-colors">Layanan</a>
+                <a href="#contact" class="hover:text-blue-600 transition-colors">Kontak</a>
+            </div>
+            <a href="https://www.instagram.com/holisticproduction" target="_blank" class="hidden md:inline-block bg-blue-900 text-white px-5 py-2.5 rounded-full text-sm font-bold btn-dynamic hover:bg-blue-800">
+                Kunjungi Instagram
+            </a>
+        </div>
+    </nav>
 
-  <!-- ===== MARQUEE ===== -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span>Wearpack</span><span class="dot">✦</span>
-      <span>PDL / PDH</span><span class="dot">✦</span>
-      <span>Korsa</span><span class="dot">✦</span>
-      <span>Polo Shirt</span><span class="dot">✦</span>
-      <span>Kaos Custom</span><span class="dot">✦</span>
-      <span>Jaket & Hoodie</span><span class="dot">✦</span>
-      <span>Rompi & Totebag</span><span class="dot">✦</span>
-      <span>Bordir Komputer</span><span class="dot">✦</span>
-      <span>Wearpack</span><span class="dot">✦</span>
-      <span>PDL / PDH</span><span class="dot">✦</span>
-      <span>Korsa</span><span class="dot">✦</span>
-      <span>Polo Shirt</span><span class="dot">✦</span>
-      <span>Kaos Custom</span><span class="dot">✦</span>
-      <span>Jaket & Hoodie</span><span class="dot">✦</span>
-      <span>Rompi & Totebag</span><span class="dot">✦</span>
-      <span>Bordir Komputer</span><span class="dot">✦</span>
-    </div>
-  </div>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 relative">
+        <div class="max-w-4xl mx-auto text-center" data-aos="zoom-in" data-aos-duration="1000">
+            <span class="px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs uppercase tracking-wider mb-6 inline-block" data-aos="fade-down" data-aos-delay="200">
+                Premium Apparel Vendor di Bandung
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Wujudkan Karya <br> Bersama <span class="text-gradient">Holistic Production</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                CV. Holistic Production adalah mitra konveksi tepercaya Anda. Kami menghadirkan kualitas jahitan presisi, bahan premium, dan pengerjaan tepat waktu untuk kebutuhan fashion brand, komunitas, hingga instansi.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="600">
+                <a href="#contact" class="bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg btn-dynamic hover:bg-blue-700 shadow-lg shadow-blue-500/30">
+                    Mulai Konsultasi
+                </a>
+                <a href="#services" class="bg-white text-slate-800 border-2 border-slate-200 px-8 py-4 rounded-full font-bold text-lg btn-dynamic hover:border-blue-600 hover:text-blue-600">
+                    Lihat Layanan
+                </a>
+            </div>
+        </div>
+    </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about" class="section about-section">
-    <div class="container about-grid">
-      <div class="about-visual reveal">
-        <div class="about-img-wrapper">
-          <img src="assets/about.png" alt="Tim Holistic Production" class="about-img" />
-          <div class="about-badge-card">
-            <span class="badge-card-num">15+</span>
-            <span class="badge-card-text">Tahun<br/>Pengalaman</span>
-          </div>
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Layanan Produksi Kami</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg">Solusi hulu ke hilir untuk segala kebutuhan garmen Anda dengan standar quality control yang ketat.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 p-8 rounded-3xl card-hover border border-slate-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6">👕</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">Kaos & Kemeja</h3>
+                    <p class="text-slate-600 leading-relaxed">Produksi t-shirt, polo shirt, dan kemeja PDL/PDH untuk event, instansi, atau brand distro dengan sablon/bordir premium.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-50 p-8 rounded-3xl card-hover border border-slate-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🧥</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">Jaket & Outerwear</h3>
+                    <p class="text-slate-600 leading-relaxed">Spesialis pembuatan jaket varsity, hoodie, crewneck, hingga windbreaker dengan pola presisi dan material pilihan.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-50 p-8 rounded-3xl card-hover border border-slate-100" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center text-2xl mb-6">🪡</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">Custom Project</h3>
+                    <p class="text-slate-600 leading-relaxed">Menerima pesanan produk garmen kustom lainnya sesuai desain tech pack Anda, mulai dari celana, rompi, hingga totebag.</p>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="about-content reveal">
-        <p class="section-label">Tentang Kami</p>
-        <h2 class="section-title">Satu Atap,<br/>Semua Kebutuhan Konveksi</h2>
-        <p class="about-desc">
-          Holistic Production berdiri sejak 2009 dan telah menjadi mitra konveksi terpercaya bagi mahasiswa, komunitas, instansi pemerintah, dan perusahaan di Yogyakarta dan seluruh Indonesia. Kami menangani seluruh proses produksi — desain, potong, jahit, bordir, hingga sablon — dalam satu atap.
-        </p>
-        <p class="about-desc">
-          Berlokasi di Kutu Dukuh, Sinduadi, Sleman, Yogyakarta, kami telah mendapatkan kepercayaan lebih dari 180 pelanggan dengan rating 4.8★ di Google Maps berkat kualitas dan pelayanan yang konsisten.
-        </p>
-        <ul class="about-list">
-          <li><span class="check-icon">✓</span> Bahan baku berkualitas tinggi bersertifikat SNI</li>
-          <li><span class="check-icon">✓</span> Tim desainer berpengalaman &amp; kreatif</li>
-          <li><span class="check-icon">✓</span> Garansi kepuasan &amp; revisi gratis</li>
-          <li><span class="check-icon">✓</span> Pengiriman ke seluruh Indonesia</li>
-        </ul>
-        <a href="#kontak" class="btn btn-primary" id="about-cta-btn">Konsultasi Gratis →</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== LAYANAN ===== -->
-  <section id="layanan" class="section layanan-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Apa yang Kami Tawarkan</p>
-        <h2 class="section-title">Layanan Unggulan</h2>
-        <p class="section-desc">Kami menyediakan berbagai layanan konveksi yang dapat disesuaikan dengan kebutuhan spesifik Anda.</p>
-      </div>
-      <div class="layanan-grid">
-        <div class="layanan-card reveal" id="card-seragam">
-          <div class="layanan-icon">👔</div>
-          <h3>Wearpack & PDL/PDH</h3>
-          <p>Seragam kerja industri, seragam dinas, dan seragam harian kantor dengan bahan tahan lama dan jahitan presisi.</p>
-          <div class="card-tag">Paling Populer</div>
+    <!-- Call To Action / Contact -->
+    <section id="contact" class="py-24 px-6 relative">
+        <div class="max-w-5xl mx-auto bg-gradient-to-br from-blue-900 to-blue-700 rounded-[3rem] p-12 md:p-20 text-center text-white shadow-2xl overflow-hidden relative" data-aos="zoom-in" data-aos-duration="1000">
+            <!-- Decorative circles -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-white opacity-5 rounded-full transform -translate-x-1/2 translate-y-1/2"></div>
+            
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-6 relative z-10">Siap Mewujudkan Desain Anda?</h2>
+            <p class="text-blue-100 text-lg mb-10 max-w-2xl mx-auto relative z-10">Hubungi tim kami sekarang juga untuk mendiskusikan bahan, kuantitas, dan penawaran harga terbaik untuk proyek Anda.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+                <a href="https://www.instagram.com/holisticproduction" target="_blank" class="bg-white text-blue-900 px-8 py-4 rounded-full font-bold text-lg btn-dynamic hover:bg-slate-100 flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    DM Instagram Kami
+                </a>
+            </div>
         </div>
-        <div class="layanan-card reveal" id="card-kaos">
-          <div class="layanan-icon">👕</div>
-          <h3>Kaos &amp; Polo Shirt</h3>
-          <p>Kaos custom sablon DTF/polyflex dan polo shirt bordir komputer untuk event, komunitas, dan instansi.</p>
-        </div>
-        <div class="layanan-card reveal" id="card-batik">
-          <div class="layanan-icon">🎓</div>
-          <h3>Korsa &amp; Almamater</h3>
-          <p>Seragam identitas korsa mahasiswa dan jas almamater universitas dengan bordir nama dan logo akurat.</p>
-        </div>
-        <div class="layanan-card reveal" id="card-jaket">
-          <div class="layanan-icon">🧥</div>
-          <h3>Jaket &amp; Hoodie</h3>
-          <p>Jaket olahraga, casual, dan hoodie custom dengan pilihan warna navy, maroon, forest green, dan lainnya.</p>
-        </div>
-        <div class="layanan-card reveal" id="card-celana">
-          <div class="layanan-icon">🦺</div>
-          <h3>Rompi &amp; Totebag</h3>
-          <p>Rompi instansi dan totebag custom sebagai merchandise atau perlengkapan identitas organisasi.</p>
-        </div>
-        <div class="layanan-card reveal" id="card-sablon">
-          <div class="layanan-icon">🎨</div>
-          <h3>Sablon &amp; Bordir</h3>
-          <p>Layanan sablon DTG, rubber, dan bordir komputer dengan hasil presisi dan tahan lama.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== PRODUK ===== -->
-  <section id="produk" class="section produk-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Koleksi Kami</p>
-        <h2 class="section-title">Produk Terbaik</h2>
-        <p class="section-desc">Beberapa produk unggulan yang telah kami hasilkan untuk klien kami.</p>
-      </div>
-      <div class="produk-feature reveal">
-        <img src="assets/products.png" alt="Produk Konveksi Nusantara Jaya" class="produk-feature-img" />
-        <div class="produk-feature-content">
-          <h3>Produksi Satu Atap, Hasil Maksimal</h3>
-          <p>Dari desain hingga finishing, semua dikerjakan di fasilitas kami di Sleman, Yogyakarta. Mesin bordir komputer otomatis skala industri memastikan setiap detail logo dan nama tercetak presisi dan tahan lama.</p>
-          <div class="produk-tags">
-            <span class="ptag">Bordir Komputer</span>
-            <span class="ptag">Sablon DTF</span>
-            <span class="ptag">Polyflex</span>
-            <span class="ptag">Custom Ukuran</span>
-          </div>
-          <a href="#kontak" class="btn btn-primary" id="produk-cta-btn">Request Sampel →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== KEUNGGULAN ===== -->
-  <section class="section keunggulan-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Mengapa Kami</p>
-        <h2 class="section-title">Keunggulan Kami</h2>
-      </div>
-      <div class="keunggulan-grid">
-        <div class="keunggulan-card reveal">
-          <div class="k-num">01</div>
-          <h4>Harga Transparan</h4>
-          <p>Tidak ada biaya tersembunyi. Harga yang kami berikan sudah final dan kompetitif di pasaran.</p>
-        </div>
-        <div class="keunggulan-card reveal">
-          <div class="k-num">02</div>
-          <h4>Pengerjaan Cepat</h4>
-          <p>Kapasitas produksi besar memungkinkan kami menyelesaikan pesanan dalam waktu yang lebih singkat.</p>
-        </div>
-        <div class="keunggulan-card reveal">
-          <div class="k-num">03</div>
-          <h4>Revisi Gratis</h4>
-          <p>Tidak puas dengan desain atau hasil? Kami memberikan revisi gratis hingga Anda benar-benar puas.</p>
-        </div>
-        <div class="keunggulan-card reveal">
-          <div class="k-num">04</div>
-          <h4>MOQ Rendah</h4>
-          <p>Mulai dari 12 pcs per desain. Cocok untuk UMKM, komunitas kecil, maupun korporasi besar.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== GALERI ===== -->
-  <section id="galeri" class="section galeri-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Portofolio</p>
-        <h2 class="section-title">Galeri Hasil Produksi</h2>
-        <p class="section-desc">Koleksi hasil karya terbaik kami untuk berbagai klien.</p>
-      </div>
-      <div class="galeri-grid">
-        <div class="galeri-item big reveal" id="galeri-1">
-          <div class="galeri-overlay">
-            <span>Windbreaker &amp; Jaket Custom</span>
-          </div>
-        </div>
-        <div class="galeri-item reveal" id="galeri-2">
-          <div class="galeri-overlay"><span>Kemeja PDH &amp; PDL</span></div>
-        </div>
-        <div class="galeri-item reveal" id="galeri-3">
-          <div class="galeri-overlay"><span>Kaos &amp; Polo Custom</span></div>
-        </div>
-        <div class="galeri-item reveal" id="galeri-4">
-          <div class="galeri-overlay"><span>Jersey &amp; Korsa</span></div>
-        </div>
-        <div class="galeri-item reveal" id="galeri-5">
-          <div class="galeri-overlay"><span>Hoodie &amp; Tas Custom</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TESTIMONIAL ===== -->
-  <section class="section testi-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label">Kata Klien</p>
-        <h2 class="section-title">Mereka Sudah Merasakan</h2>
-      </div>
-      <div class="testi-grid">
-        <div class="testi-card reveal" id="testi-1">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"Kualitas seragam yang diberikan sangat memuaskan. Jahitan rapi, bahan nyaman, dan pengiriman tepat waktu. Kami pasti akan memesan lagi!"</p>
-          <div class="testi-author">
-            <div class="testi-avatar">RA</div>
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
-              <strong>Rizky Aditya</strong>
-              <span>HRD Manager, PT. Sinar Nusantara</span>
+                <p class="text-2xl font-extrabold text-white tracking-tight mb-2">Holistic<span class="text-blue-500">Prod.</span></p>
+                <p class="text-sm">CV. Holistic Production. Vendor Pakaian Profesional Bandung.</p>
             </div>
-          </div>
+            <p class="text-sm">&copy; 2026 Holistic Production. All rights reserved.</p>
         </div>
-        <div class="testi-card reveal" id="testi-2">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"Sudah 3 tahun bermitra dengan CV Nusantara Jaya. Konsistensi kualitas dan pelayanan yang ramah membuat kami selalu kembali."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background: var(--accent-orange)">SH</div>
-            <div>
-              <strong>Siti Handayani</strong>
-              <span>Pengadaan, Dinas Pendidikan Kota</span>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card reveal" id="testi-3">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"Pesan kaos event 500 pcs, selesai hanya dalam 7 hari kerja! Desain sablon persis seperti yang kami inginkan. Sangat recommended!"</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background: var(--accent-green)">BW</div>
-            <div>
-              <strong>Budi Wijaya</strong>
-              <span>Ketua Panitia, Festival Budaya 2024</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- ===== CTA BAND ===== -->
-  <section class="cta-band">
-    <div class="container cta-inner reveal">
-      <div>
-        <h2 class="cta-title">Siap Mewujudkan Seragam Impian Anda?</h2>
-        <p class="cta-sub">Konsultasi gratis, desain gratis, dan penawaran terbaik menanti Anda.</p>
-      </div>
-      <a href="#kontak" class="btn btn-white btn-lg" id="cta-band-btn">Mulai Sekarang →</a>
-    </div>
-  </section>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic'
+        });
 
-  <!-- ===== KONTAK ===== -->
-  <section id="kontak" class="section kontak-section">
-    <div class="container kontak-grid">
-      <div class="kontak-info reveal">
-        <p class="section-label">Hubungi Kami</p>
-        <h2 class="section-title">Ayo Ngobrol!</h2>
-        <p class="kontak-desc">Ada pertanyaan atau siap memesan? Tim kami siap membantu Anda 6 hari dalam seminggu.</p>
-        <ul class="kontak-list">
-          <li id="kontak-address">
-            <span class="k-icon">📍</span>
-            <div>
-              <strong>Alamat</strong>
-              <span>Kutu Dukuh, Sinduadi, Kec. Mlati, Kab. Sleman, D.I. Yogyakarta 55284</span>
-            </div>
-          </li>
-          <li id="kontak-phone">
-            <span class="k-icon">📞</span>
-            <div>
-              <strong>Telepon / WhatsApp</strong>
-              <span>0838-6724-6695</span>
-            </div>
-          </li>
-          <li id="kontak-email">
-            <span class="k-icon">📸</span>
-            <div>
-              <strong>Instagram</strong>
-              <span>@holisticproduction</span>
-            </div>
-          </li>
-          <li id="kontak-hours">
-            <span class="k-icon">🕐</span>
-            <div>
-              <strong>Jam Operasional</strong>
-              <span>Senin – Sabtu: 08.00 – 17.00 WIB</span>
-            </div>
-          </li>
-        </ul>
-        <div class="kontak-social">
-          <a href="https://wa.me/6283867246695" target="_blank" class="social-btn" id="social-wa" aria-label="WhatsApp">WhatsApp</a>
-          <a href="https://www.instagram.com/holisticproduction" target="_blank" class="social-btn social-ig" id="social-ig" aria-label="Instagram">Instagram</a>
-          <a href="https://maps.app.goo.gl/holisticproduction" target="_blank" class="social-btn social-fb" id="social-gmaps" aria-label="Google Maps">Google Maps</a>
-        </div>
-      </div>
-      <div class="kontak-form-wrap reveal">
-        <form class="kontak-form" id="kontak-form" onsubmit="handleSubmit(event)">
-          <h3 class="form-title">Kirim Pesan</h3>
-          <div class="form-group">
-            <label for="nama">Nama Lengkap</label>
-            <input type="text" id="nama" name="nama" placeholder="Nama Anda" required />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="email@domain.com" required />
-            </div>
-            <div class="form-group">
-              <label for="telepon">No. Telepon</label>
-              <input type="tel" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="produk">Jenis Produk</label>
-            <select id="produk" name="produk">
-              <option value="" disabled selected>Pilih jenis produk</option>
-              <option>Wearpack</option>
-              <option>PDL / PDH</option>
-              <option>Korsa / Almamater</option>
-              <option>Kaos Custom</option>
-              <option>Polo Shirt</option>
-              <option>Jaket / Hoodie</option>
-              <option>Rompi / Totebag</option>
-              <option>Bordir / Sablon</option>
-              <option>Lainnya</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="pesan">Pesan / Detail Pesanan</label>
-            <textarea id="pesan" name="pesan" rows="4" placeholder="Ceritakan kebutuhan Anda: jumlah, warna, ukuran, dan lainnya..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full" id="submit-form-btn">Kirim Pesan 🚀</button>
-          <p class="form-note">* Kami akan membalas dalam 1×24 jam kerja.</p>
-        </form>
-        <div class="form-success" id="form-success" style="display:none">
-          <div class="success-icon">✓</div>
-          <h3>Pesan Terkirim!</h3>
-          <p>Terima kasih telah menghubungi kami. Tim kami akan segera merespons pesan Anda.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="logo">
-          <div class="logo-icon">HP</div>
-          <span class="logo-text">Holistic <strong>Production</strong></span>
-        </div>
-        <p class="footer-tagline">Konveksi satu atap terpercaya sejak 2009. Rating 4.8★ Google Maps. Melayani seluruh Indonesia dari Yogyakarta.</p>
-      </div>
-      <div class="footer-links">
-        <h4>Navigasi</h4>
-        <a href="#home">Beranda</a>
-        <a href="#about">Tentang Kami</a>
-        <a href="#layanan">Layanan</a>
-        <a href="#produk">Produk</a>
-        <a href="#galeri">Galeri</a>
-        <a href="#kontak">Kontak</a>
-      </div>
-      <div class="footer-links">
-        <h4>Produk</h4>
-        <a href="#layanan">Wearpack &amp; PDL/PDH</a>
-        <a href="#layanan">Korsa &amp; Almamater</a>
-        <a href="#layanan">Kaos &amp; Polo Shirt</a>
-        <a href="#layanan">Jaket &amp; Hoodie</a>
-        <a href="#layanan">Bordir &amp; Sablon</a>
-      </div>
-      <div class="footer-contact">
-        <h4>Kontak Cepat</h4>
-        <p>📞 0838-6724-6695</p>
-        <p>📸 @holisticproduction</p>
-        <p>📍 Sinduadi, Sleman, Yogyakarta</p>
-        <a href="#kontak" class="btn btn-primary" id="footer-order-btn" style="margin-top:1rem">Pesan Sekarang</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2025 Holistic Production. Semua hak dilindungi undang-undang. | Sinduadi, Sleman, D.I. Yogyakarta</p>
-    </div>
-  </footer>
-
-  <!-- Scroll to top -->
-  <button class="scroll-top" id="scroll-top-btn" aria-label="Kembali ke atas">↑</button>
-
-  <script src="script.js"></script>
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
 </body>
 </html>
